@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Promptly — 画像生成プロンプト共有
 
-## Getting Started
+お気に入りの「雰囲気」の画像生成プロンプトを見つけて、ワンクリック／ワンタップでコピーして自分の生成にすぐ使えるアプリです。
 
-First, run the development server:
+Midjourney / DALL·E 3 / Stable Diffusion XL / Flux.1 / Niji v6 のプロンプトをギャラリーで閲覧・検索できます。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 主な機能
+
+- 🖼 **ギャラリー** — ムード別の雰囲気ビジュアル付きグリッド
+- 📋 **ワンタップコピー** — プロンプト / ネガティブプロンプト / パラメータを個別 or まとめてコピー
+- 🔢 **コピー数の表示** — どれだけコピーされた人気プロンプトかが分かる（端末ローカルで加算・永続化）
+- 🔍 **検索** — タイトル・本文・タグ・作者・モデルを横断
+- 🏷 **ムードフィルタ** — サイバーパンク / ドリーミー / ミニマル / ヴィンテージ / ネイチャー / ポートレート / ファンタジー / ダーク / アニメ
+
+> 画像は外部依存ゼロの **決定論的グラデーション** で生成しているため、常に表示されます（プロンプトの雰囲気を表すビジュアル）。
+
+## リポジトリ構成
+
+```
+.
+├─ ios/Promptly/          # ネイティブ iOS アプリ（SwiftUI, iOS 17+, Xcode 26）
+│  └─ Promptly/           # PromptlyApp / GalleryView / PromptCard / PromptDetailView ...
+└─ src/                   # Web 版（Next.js 16 App Router + Tailwind v4）
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## iOS 版（SwiftUI）
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+open ios/Promptly/Promptly.xcodeproj
+# Xcode で ⌘R を押すとシミュレータで起動します
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+コピー数は `UserDefaults` に保存され、コピーするたびに増加します。
 
-## Learn More
+## Web 版（Next.js）
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # 本番ビルド
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 技術スタック
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **iOS**: Swift 6.2 / SwiftUI / Observation framework
+- **Web**: Next.js 16 / React 19 / TypeScript / Tailwind CSS v4
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+※ 現在はサンプルデータによるデモです。投稿機能・バックエンド連携は今後の拡張ポイントです。

@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude code (local settings)
+.claude/
+
+# xcode / ios build artifacts
+ios/**/build/
+ios/**/DerivedData/
+**/xcuserdata/
+*.xcuserstate
+.swiftpm/
